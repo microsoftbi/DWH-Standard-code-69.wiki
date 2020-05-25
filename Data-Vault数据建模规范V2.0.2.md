@@ -1,5 +1,5 @@
 ---
-title: "Data Vault   \n  \nData Modeling Specification v 2.0.2 Data Vault数据建模规范V2.0.2"
+title: "Data Vault Data Modeling Specification v 2.0.2 Data Vault数据建模规范V2.0.2"
 ---
 
 概要
