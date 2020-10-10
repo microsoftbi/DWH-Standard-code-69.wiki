@@ -5,7 +5,7 @@ There are lots of standard to build a DWH, I just pick one of them and give it a
 In the world, this is no answer about one thing is correct or not, sometimes we had lots of options, this documentation is the one I picked from lots of optional standards. Also, I didn’t mean that it is not professional that someone didn’t follow the standards. This is just what I picked.
 So if you are building a new DWH, or seeking vendor, this maybe one of your reference.
  
-*Out of scope *
+*Out of scope*
 Real time DWH and reporting. 
 To use SQLServer or Oracle.
  
