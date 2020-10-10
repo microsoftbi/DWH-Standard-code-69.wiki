@@ -50,6 +50,7 @@ Logic code is in target layer:
 * USP code from Stage to Core, should be in Stage layer.
 * USP code from Core to Mart, should be in Mart layer.
 * PSA code in Stage layer, as it is Stage to Stage.
+
 If the calculation only uses table itself, it should be from DV to BDV. 
 If the calculation is among tables, it should be from DV or BDV to MART.
 Data transfer should use USP.
