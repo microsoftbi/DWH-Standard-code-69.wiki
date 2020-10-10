@@ -17,6 +17,14 @@ Core layer
 -	A real warehouse to get data well organized.
 Mart layer 
 -	More close to reporting layer for presentation.
+
+
+Infrastructure
+To make sure data security, the network should has at least 3 subnet.
+Database subnet, only allow database connection from application subnet and admin subnet, and remote access to admin subnet.
+Application subnet, connect to database subnet, and only allow remote access from admin subnet.
+Admin subnet, remote to database subnet and application subnet, and connect to database subnet for db connection.
+
  
 How Data organized
 In Stage layer: 
