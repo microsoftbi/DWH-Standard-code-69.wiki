@@ -94,3 +94,18 @@ Stage layer should follow PSA approach, which:
 -	INC table, from landing table, changed data is stored.
 -	HIS table.
 Core:
+
+
+*Log function*
+Log function should contain below basic information:
+* Log time
+* Source(the log information is trigger from where, for example, name os usp).
+* Rows impact(if available)
+* Log type(I=information, E=error)
+* Log content.(for example, xxx process started, xxx process ended, or any error message)
+
+
+For data transfer USP code, the log should be triggered:
+* Begin of the USP, with information, USP process started.
+* End of the USP, with information, USP process ended, also with rows impacted, if available.
+* Error information, in try-catch phase.
