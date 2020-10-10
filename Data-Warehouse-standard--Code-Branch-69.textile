@@ -33,14 +33,17 @@ In Stage layer:
 * Data is one to one map load to this layer. 
 * To get historical data stored, PSA approach should be applied. 
 * Different source has different schema. 
+
 In Core layer: 
 * Data is organized with Data Vault. (Refer to Data Vault Standard).
 * Also with Operational data vault(Schema as DV) and Business data vault(Schema as BDV). 
+
 In Mart layer: 
 * For cube relevant use, data is organized with dimensional model, which by fact and dimension table. 
 * For normal reporting, data is organized with flat table. 
 * For data mining, data is organized with flat table. 
  
+
 *Data flow*
 Data is transferred from Stage layer, then to Core layer, finally to Mart layer, layer jump is not allowed. 
 Logic code is in target layer:
