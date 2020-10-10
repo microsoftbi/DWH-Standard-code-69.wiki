@@ -1,15 +1,15 @@
-Introduction 
+*Introduction*
 This standard documentation is made by Wade Song. 
 Target is to make a standard to cover 80% DWH demands to build a professional DWH.
 There are lots of standard to build a DWH, I just pick one of them and give it a code name as 69. 
 In the world, this is no answer about one thing is correct or not, sometimes we had lots of options, this documentation is the one I picked from lots of optional standards. Also, I didn’t mean that it is not professional that someone didn’t follow the standards. This is just what I picked.
 So if you are building a new DWH, or seeking vendor, this maybe one of your reference.
  
-Out of scope 
+*Out of scope *
 Real time DWH and reporting. 
 To use SQLServer or Oracle.
  
-Layer design 
+*Layer design*
 DWH should has layer design concept, and at lease has 3 layers. 
 Stage layer
 -	A intermedia layer, data first arrived here and also be archived here.
@@ -19,14 +19,14 @@ Mart layer
 -	More close to reporting layer for presentation.
 
 
-Infrastructure
+*Infrastructure*
 To make sure data security, the network should has at least 3 subnet.
 Database subnet, only allow database connection from application subnet and admin subnet, and remote access to admin subnet.
 Application subnet, connect to database subnet, and only allow remote access from admin subnet.
 Admin subnet, remote to database subnet and application subnet, and connect to database subnet for db connection.
 
  
-How Data organized
+*How Data organized*
 In Stage layer: 
 Data is one to one map load to this layer. 
 To get historical data stored, PSA approach should be applied. 
@@ -39,7 +39,7 @@ For cube relevant use, data is organized with dimensional model, which by fact a
 For normal reporting, data is organized with flat table. 
 For data mining, data is organized with flat table. 
  
-Data flow 
+*Data flow*
 Data is transferred from Stage layer, then to Core layer, finally to Mart layer, layer jump is not allowed. 
 Logic code is in target layer:
 -	USP code from Stage to Core, should be in Stage layer.
@@ -49,11 +49,11 @@ If the calculation only uses table itself, it should be from DV to BDV.
 If the calculation is among tables, it should be from DV or BDV to MART.
 Data transfer should use USP.
 
-Reporting 
+*Reporting*
 For management report, like dashboard, like Power BI and Tableau. 
 For operational report, normal reporting is suggested, like SQLServer SSRS. 
 
-How data landing to DWH
+*How data landing to DWH*
 This part only provide suggestion, as data source in the world is different.
 All below suggestions, incremental data is better than full data.
 Data can be loaded to Stage layer or any middle layer database, better incremental data.
@@ -64,7 +64,7 @@ What is not suggested:
 Source database backup.
 Excel, especially with manual input.
 
-Naming Conversation
+*Naming Conversation*
 Stage:
 STAGE.[SOURCE SHORTNAME].[SOURCE TABLENAME]
 STAGE.[SOURCE SHORTNAME].[SOURCE TABLENAME]_PSA
