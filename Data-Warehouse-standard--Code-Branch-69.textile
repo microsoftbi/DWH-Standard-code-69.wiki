@@ -12,11 +12,13 @@ To use SQLServer or Oracle.
 *Layer design*
 DWH should has layer design concept, and at lease has 3 layers. 
 Stage layer
--	A intermedia layer, data first arrived here and also be archived here.
-Core layer 
--	A real warehouse to get data well organized.
-Mart layer 
--	More close to reporting layer for presentation.
+* A intermedia layer, data first arrived here and also be archived here. 
+
+Core layer
+* A real warehouse to get data well organized. 
+
+Mart layer
+* More close to reporting layer for presentation. 
 
 
 *Infrastructure*
@@ -28,23 +30,23 @@ Admin subnet, remote to database subnet and application subnet, and connect to d
  
 *How Data organized*
 In Stage layer: 
-Data is one to one map load to this layer. 
-To get historical data stored, PSA approach should be applied. 
-Different source has different schema. 
+* Data is one to one map load to this layer. 
+* To get historical data stored, PSA approach should be applied. 
+* Different source has different schema. 
 In Core layer: 
-Data is organized with Data Vault. (Refer to Data Vault Standard).
-Also with Operational data vault(Schema as DV) and Business data vault(Schema as BDV). 
+* Data is organized with Data Vault. (Refer to Data Vault Standard).
+* Also with Operational data vault(Schema as DV) and Business data vault(Schema as BDV). 
 In Mart layer: 
-For cube relevant use, data is organized with dimensional model, which by fact and dimension table. 
-For normal reporting, data is organized with flat table. 
-For data mining, data is organized with flat table. 
+* For cube relevant use, data is organized with dimensional model, which by fact and dimension table. 
+* For normal reporting, data is organized with flat table. 
+* For data mining, data is organized with flat table. 
  
 *Data flow*
 Data is transferred from Stage layer, then to Core layer, finally to Mart layer, layer jump is not allowed. 
 Logic code is in target layer:
--	USP code from Stage to Core, should be in Stage layer.
--	USP code from Core to Mart, should be in Mart layer.
--	PSA code in Stage layer, as it is Stage to Stage.
+* USP code from Stage to Core, should be in Stage layer.
+* USP code from Core to Mart, should be in Mart layer.
+* PSA code in Stage layer, as it is Stage to Stage.
 If the calculation only uses table itself, it should be from DV to BDV. 
 If the calculation is among tables, it should be from DV or BDV to MART.
 Data transfer should use USP.
